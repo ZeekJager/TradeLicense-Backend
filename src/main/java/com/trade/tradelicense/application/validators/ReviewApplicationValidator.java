@@ -2,8 +2,6 @@ package com.trade.tradelicense.application.validators;
 
 import com.trade.tradelicense.application.commands.ReviewTradeLicenseApplicationCommand;
 import com.trade.tradelicense.application.common.TradeLicenseApplicationRepositoryPort;
-import com.trade.tradelicense.application.exceptions.DuplicateReviewerIdException;
-import com.trade.tradelicense.domain.valueobjects.ReviewerId;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -23,13 +21,6 @@ public class ReviewApplicationValidator {
         requireNonNull(command.role(), "Reviewer role is required");
         requireNonNull(command.decision(), "Review decision is required");
         requireText(command.comment(), "Review comment is required");
-        validateReviewerIdDoesNotExist(new ReviewerId(command.reviewerId()));
-    }
-
-    public void validateReviewerIdDoesNotExist(ReviewerId reviewerId) {
-        if (repository.existsByReviewerId(reviewerId)) {
-            throw new DuplicateReviewerIdException(reviewerId.value());
-        }
     }
 
     private void requireNonNull(Object value, String message) {
