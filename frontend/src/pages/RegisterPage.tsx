@@ -1,7 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useAppSelector } from '../app/hooks';
-import { Card } from '../components/ui/Card';
+import { AuthLayout } from '../components/layout/AuthLayout';
 import { FormField } from '../components/ui/FormField';
 import { useToast } from '../components/ui/ToastProvider';
 import { LICENSE_TYPE_OPTIONS } from '../constants/licenseTypes';
@@ -28,65 +29,63 @@ export function RegisterPage() {
     return <Navigate to={ROLE_HOME[user.role]} replace />;
   }
 
+  function update(field: keyof typeof form) {
+    return (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [field]: event.target.value });
+  }
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     try {
       const response = await register(form).unwrap();
-      notify('Account registered', 'success');
+      notify('Account created. Welcome aboard!', 'success');
       navigate(ROLE_HOME[response.user.role], { replace: true });
     } catch {
-      notify('Registration failed. Check duplicate email, TIN, or bank account number.', 'error');
+      notify('Registration failed. Check for a duplicate email, TIN, or bank account number.', 'error');
     }
   }
 
   return (
-    <main className="login-page">
-      <Card title="Create Customer Account">
-        <form className="form-grid two" onSubmit={handleSubmit}>
-          <FormField label="TIN number" htmlFor="register-tin">
-            <input id="register-tin" value={form.tinNumber} onChange={(event) => setForm({ ...form, tinNumber: event.target.value })} />
+    <AuthLayout wide title="Create your account" subtitle="Register a business to start applying for trade licenses. The form is pre-filled with sample data.">
+      <form className="form-grid two" onSubmit={handleSubmit}>
+        <FormField label="Full name" htmlFor="register-name">
+          <input id="register-name" autoComplete="name" value={form.fullName} onChange={update('fullName')} />
+        </FormField>
+        <FormField label="Email" htmlFor="register-email">
+          <input id="register-email" type="email" autoComplete="email" value={form.email} onChange={update('email')} />
+        </FormField>
+        <FormField label="TIN number" htmlFor="register-tin">
+          <input id="register-tin" value={form.tinNumber} onChange={update('tinNumber')} />
+        </FormField>
+        <FormField label="Legal form" htmlFor="register-legal-condition">
+          <select id="register-legal-condition" value={form.legalCondition} onChange={update('legalCondition')}>
+            {LICENSE_TYPE_OPTIONS.map((licenseType) => (
+              <option key={licenseType.code} value={licenseType.code}>{licenseType.name}</option>
+            ))}
+          </select>
+        </FormField>
+        <FormField label="Region" htmlFor="register-region">
+          <input id="register-region" value={form.region} onChange={update('region')} />
+        </FormField>
+        <FormField label="Bank account number" htmlFor="register-bank">
+          <input id="register-bank" inputMode="numeric" value={form.bankAccountNumber} onChange={update('bankAccountNumber')} />
+        </FormField>
+        <div className="span-2">
+          <FormField label="Business address" htmlFor="register-business-address">
+            <input id="register-business-address" autoComplete="street-address" value={form.businessAddress} onChange={update('businessAddress')} />
           </FormField>
-          <FormField label="Full name" htmlFor="register-name">
-            <input id="register-name" value={form.fullName} onChange={(event) => setForm({ ...form, fullName: event.target.value })} />
-          </FormField>
-          <FormField label="Email" htmlFor="register-email">
-            <input id="register-email" type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
-          </FormField>
-          <FormField label="Region" htmlFor="register-region">
-            <input id="register-region" value={form.region} onChange={(event) => setForm({ ...form, region: event.target.value })} />
-          </FormField>
-          <FormField label="Location of the business address" htmlFor="register-business-address">
-            <input
-              id="register-business-address"
-              value={form.businessAddress}
-              onChange={(event) => setForm({ ...form, businessAddress: event.target.value })}
-            />
-          </FormField>
-          <FormField label="Legal condition / license type" htmlFor="register-legal-condition">
-            <select
-              id="register-legal-condition"
-              value={form.legalCondition}
-              onChange={(event) => setForm({ ...form, legalCondition: event.target.value })}
-            >
-              {LICENSE_TYPE_OPTIONS.map((licenseType) => (
-                <option key={licenseType.code} value={licenseType.code}>{licenseType.name}</option>
-              ))}
-            </select>
-          </FormField>
-          <FormField label="Bank account number" htmlFor="register-bank">
-            <input id="register-bank" value={form.bankAccountNumber} onChange={(event) => setForm({ ...form, bankAccountNumber: event.target.value })} />
-          </FormField>
+        </div>
+        <div className="span-2">
           <FormField label="Password" htmlFor="register-password">
-            <input id="register-password" type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
+            <input id="register-password" type="password" autoComplete="new-password" value={form.password} onChange={update('password')} />
           </FormField>
-          <div className="action-panel">
-            <button className="button primary" type="submit" disabled={isLoading}>
-              {isLoading ? 'Creating account...' : 'Create Account'}
-            </button>
-            <Link className="inline-link" to="/login">Sign in instead</Link>
-          </div>
-        </form>
-      </Card>
-    </main>
+        </div>
+        <button className="button primary lg block span-2" type="submit" disabled={isLoading}>
+          {isLoading ? 'Creating account…' : <>Create account <ArrowRight size={18} /></>}
+        </button>
+      </form>
+      <p className="auth-switch">
+        Already registered? <Link className="inline-link" to="/login">Sign in instead</Link>
+      </p>
+    </AuthLayout>
   );
 }

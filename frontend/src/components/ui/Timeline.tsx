@@ -11,7 +11,7 @@ export function Timeline({ events }: { events: AuditEvent[] }) {
       {events.map((event) => (
         <li key={event.id}>
           <div>
-            <strong>{event.action.replaceAll('_', ' ')}</strong>
+            <strong>{event.action.replaceAll('_', ' ').toLowerCase()}</strong>
             <span>{new Date(event.occurredAt).toLocaleString()}</span>
           </div>
           <StatusBadge status={event.status} />
