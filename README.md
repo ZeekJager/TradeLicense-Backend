@@ -14,6 +14,8 @@
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-RTK%20Query-764ABC?logo=redux&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
+[![GitHub: ZeekJager](https://img.shields.io/badge/GitHub-ZeekJager-181717?logo=github&logoColor=white)](https://github.com/ZeekJager)
+
 </div>
 
 ---
@@ -51,20 +53,23 @@ events, and command and query handlers behind repository ports. The frontend is 
     <td width="50%"><img src="docs/screenshots/customer-dashboard.png" alt="Customer dashboard" /><br/><sub><b>Customer workspace</b>: metrics, quick actions, issued licenses</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/application-wizard.png" alt="Application wizard" /><br/><sub><b>Application wizard</b>: details → documents → payment → submit</sub></td>
     <td><img src="docs/screenshots/reviewer.png" alt="Reviewer queue" /><br/><sub><b>Review queue</b>: inspect documents and payment evidence</sub></td>
-    <td><img src="docs/screenshots/approver.png" alt="Approver screen" /><br/><sub><b>Approvals</b>: issue a numbered license</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/approver.png" alt="Approver screen" /><br/><sub><b>Approvals</b>: issue a numbered license</sub></td>
     <td><img src="docs/screenshots/admin.png" alt="Admin dashboard" /><br/><sub><b>Administration</b>: status metrics, users, license types</sub></td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/verify.png" alt="Public license verification" /><br/><sub><b>Public verification</b>: certificate view for any license ID</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile.png" alt="Mobile landing page" width="45%" /><br/><sub><b>Mobile</b>: fully responsive layout</sub></td>
   </tr>
 </table>
 
 <details>
-<summary>Landing page and mobile view</summary>
+<summary><b>Full landing page</b> (click to expand)</summary>
 <br/>
-<img src="docs/screenshots/landing.png" alt="Full landing page" width="70%" />
-<img src="docs/screenshots/mobile.png" alt="Mobile landing page" width="24%" />
+<img src="docs/screenshots/landing.png" alt="Full landing page" width="80%" />
 </details>
 
 ## Quick start
@@ -202,3 +207,7 @@ cd frontend && npm run screenshots  # Playwright → docs/screenshots
 **Backend:** Java 17 · Spring Boot 4 (Web MVC, Data JPA, Security, Validation) · H2 · Lombok · JUnit 5 + Mockito
 **Frontend:** React 18 · TypeScript · Vite · Redux Toolkit / RTK Query · React Router · Lucide icons · Vitest
 **Tooling:** Docker Compose · nginx · GitHub Actions · Playwright (screenshots)
+
+## Author
+
+Built by **[ZeekJager](https://github.com/ZeekJager)**. See my other projects on [GitHub](https://github.com/ZeekJager?tab=repositories).
