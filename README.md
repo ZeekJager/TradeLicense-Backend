@@ -204,8 +204,9 @@ cd frontend && npm run screenshots  # Playwright → docs/screenshots
 
 ## Tech stack
 
-**Backend:** Java 17 · Spring Boot 4 (Web MVC, Data JPA, Security, Validation) · H2 · Lombok · JUnit 5 + Mockito
-**Frontend:** React 18 · TypeScript · Vite · Redux Toolkit / RTK Query · React Router · Lucide icons · Vitest
+**Backend:** Java 17 · Spring Boot 4 (Web MVC, Data JPA, Security, Validation) · H2 · Lombok · JUnit 5 + Mockito  
+**Frontend:** React 18 · TypeScript · Vite · Redux Toolkit / RTK Query · React Router · Lucide icons · Vitest  
+**Design:** Nordic public-service theme (navy and white, flag-yellow accents, Source Sans 3, WCAG-minded focus states)  
 **Tooling:** Docker Compose · nginx · GitHub Actions · Playwright (screenshots)
 
 ## Author

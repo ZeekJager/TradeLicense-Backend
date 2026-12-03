@@ -38,7 +38,7 @@ export function CustomerHomePage() {
           <h1>Hello, {firstName} 👋</h1>
           <p>Apply for new licenses, manage the ones you hold, and follow every application through review.</p>
         </div>
-        <Link className="button light" to="/customer/apply"><FilePlus2 size={18} /> New application</Link>
+        <Link className="button primary" to="/customer/apply"><FilePlus2 size={18} /> New application</Link>
       </section>
 
       <div className="metric-grid">

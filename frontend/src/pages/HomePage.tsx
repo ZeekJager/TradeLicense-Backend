@@ -14,6 +14,7 @@ import {
   UsersRound
 } from 'lucide-react';
 import { BrandMark } from '../components/ui/BrandMark';
+import { ServiceBar } from '../components/layout/ServiceBar';
 import { useAppSelector } from '../app/hooks';
 import { ROLE_HOME } from '../constants/workflow';
 
@@ -46,42 +47,38 @@ export function HomePage() {
 
   return (
     <div className="landing">
-      <header className="landing-nav">
-        <Link to="/" className="brand">
-          <BrandMark />
-          <strong>TradeLicense</strong>
-        </Link>
-        <nav className="landing-nav-links" aria-label="Sections">
-          <a href="#features">Features</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#roles">Roles</a>
-          <Link to="/verify">Verify</Link>
-        </nav>
-        <div className="button-row">
-          {user ? (
-            <Link className="button primary" to={workspaceLink}>Open workspace <ArrowRight size={16} /></Link>
-          ) : (
-            <>
-              <Link className="button ghost hide-sm" to="/login">Sign in</Link>
-              <Link className="button primary" to="/register">Get started</Link>
-            </>
-          )}
+      <header className="site-header">
+        <ServiceBar />
+        <div className="landing-nav">
+          <Link to="/" className="brand">
+            <BrandMark />
+            <div>
+              <strong>TradeLicense</strong>
+              <small>Business licensing e-service</small>
+            </div>
+          </Link>
+          <nav className="landing-nav-links" aria-label="Sections">
+            <a href="#features">Features</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#roles">Roles</a>
+            <Link to="/verify">Verify</Link>
+          </nav>
+          <div className="button-row">
+            {user ? (
+              <Link className="button primary" to={workspaceLink}>Open workspace <ArrowRight size={16} /></Link>
+            ) : (
+              <>
+                <Link className="button ghost hide-sm" to="/login">Sign in</Link>
+                <Link className="button primary" to="/register">Get started</Link>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-bg" aria-hidden>
-          <span className="blob one" />
-          <span className="blob two" />
-          <span className="blob three" />
-          <span className="grid-lines" />
-        </div>
-
+      <section className="hero full-bleed">
         <div className="hero-copy">
-          <span className="hero-badge">
-            <span className="pulse" aria-hidden />
-            Spring Boot 4 · React 18 · Domain-driven design
-          </span>
+          <span className="hero-badge">Spring Boot 4 · React 18 · Domain-driven design</span>
           <h1>
             Business licensing,
             <br />
@@ -92,10 +89,10 @@ export function HomePage() {
             reviewers and approvers working in one audited pipeline.
           </p>
           <div className="hero-cta">
-            <Link className="button primary lg" to={workspaceLink}>
+            <Link className="button accent lg" to={workspaceLink}>
               Try the live demo <ArrowRight size={18} />
             </Link>
-            <Link className="button glass lg" to="/verify">
+            <Link className="button outline-light lg" to="/verify">
               <BadgeCheck size={18} /> Verify a license
             </Link>
           </div>
@@ -131,8 +128,6 @@ export function HomePage() {
               <QrCode size={42} strokeWidth={1.4} />
             </div>
           </div>
-          <div className="float-chip chip-a"><span className="dot" /> 3/3 documents verified</div>
-          <div className="float-chip chip-b"><Banknote size={15} /> Payment settled</div>
         </div>
       </section>
 
@@ -199,16 +194,18 @@ export function HomePage() {
           <h2>See the whole pipeline in two minutes.</h2>
           <p>Sign in as a customer, submit an application, then switch roles to review and approve it.</p>
         </div>
-        <Link className="button light lg" to="/login">Launch demo <ArrowRight size={18} /></Link>
+        <Link className="button primary lg" to="/login">Launch demo <ArrowRight size={18} /></Link>
       </section>
 
       <footer className="site-footer">
-        <div className="brand">
-          <BrandMark size={30} />
-          <strong>TradeLicense</strong>
+        <div className="site-footer-inner">
+          <div className="brand">
+            <BrandMark size={30} />
+            <strong>TradeLicense</strong>
+          </div>
+          <span>Spring Boot · JPA · Spring Security · React · Redux Toolkit</span>
+          <a href="https://github.com/ZeekJager/TradeLicense-Backend" target="_blank" rel="noreferrer">Source on GitHub</a>
         </div>
-        <span>Spring Boot · JPA · Spring Security · React · Redux Toolkit</span>
-        <a href="https://github.com/ZeekJager/TradeLicense-Backend" target="_blank" rel="noreferrer">Source on GitHub</a>
       </footer>
     </div>
   );

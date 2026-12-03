@@ -5,8 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { store } from './app/store';
 import { App } from './App';
 import { ToastProvider } from './components/ui/ToastProvider';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/source-sans-3';
 import './styles/global.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

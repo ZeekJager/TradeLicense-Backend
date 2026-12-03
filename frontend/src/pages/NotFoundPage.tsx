@@ -5,10 +5,6 @@ export function NotFoundPage({ forbidden = false }: { forbidden?: boolean }) {
   const Icon = forbidden ? Lock : Compass;
   return (
     <main className="error-page">
-      <div className="hero-bg" aria-hidden>
-        <span className="blob one" />
-        <span className="blob two" />
-      </div>
       <div className="error-card">
         <span className="feature-icon lg"><Icon size={28} /></span>
         <span className="error-code">{forbidden ? '403' : '404'}</span>
