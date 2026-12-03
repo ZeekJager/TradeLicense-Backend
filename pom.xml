@@ -12,20 +12,8 @@
     <artifactId>tradelicense</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>tradelicense</name>
-    <description>tradelicense</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <description>Trade license workflow API: apply, review, approve, issue and verify business licenses</description>
+    <url>https://github.com/ZeekJager/TradeLicense-Backend</url>
     <properties>
         <java.version>17</java.version>
     </properties>
