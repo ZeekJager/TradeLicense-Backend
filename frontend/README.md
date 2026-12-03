@@ -1,63 +1,17 @@
-# Trade License Workflow Frontend
+# TradeLicense · Web app
 
-React dashboard for the Trade License backend in this repository.
-
-## Stack
-
-- Vite + React + TypeScript
-- React Router
-- Redux Toolkit + RTK Query
-- Plain CSS, no external UI framework
-
-## Environment
-
-Create `frontend/.env` if the backend URL differs:
+React + TypeScript frontend for the TradeLicense workflow. The [root README](../README.md) covers setup, demo
+accounts and architecture.
 
 ```bash
-VITE_API_BASE_URL=http://localhost:8080/api
-```
-
-## Run
-
-Start the backend from the repository root:
-
-```bash
-./mvnw spring-boot:run
-```
-
-Start the frontend:
-
-```bash
-cd frontend
 npm install
-npm run dev
+npm run dev          # http://localhost:5173, proxies /api to http://localhost:8080
+npm run build        # type-check + production build
+npx vitest run       # unit tests
+npm run screenshots  # regenerate docs/screenshots (needs the API and dev server running)
 ```
 
-Open `http://localhost:5173`.
+Set `VITE_API_PROXY` in `.env.local` when the API runs on a port other than 8080.
 
-## Seeded Accounts
-
-All seeded accounts use password `password`.
-
-- `admin@tradelicense.test`
-- `customer@tradelicense.test`
-- `reviewer@tradelicense.test`
-- `approver@tradelicense.test`
-
-## Main Routes
-
-- `/customer`: create application, upload required documents, upload bank slip, submit/cancel
-- `/reviewer`: review submitted applications
-- `/approver`: approve reviewed applications
-- `/admin`: users, roles, status monitoring, license type config, reports
-
-## API Integration
-
-RTK Query services live in `src/services` and map to backend routes:
-
-- Auth: `/api/auth/login`, `/api/auth/me`, `/api/auth/logout`
-- Applications: `/api/trade-license-applications`
-- Review: `/api/trade-license-reviews`
-- Approval: `/api/trade-license-approvals`
-- Files: `/api/trade-license-applications/{id}/documents/upload`, `/payment/slip`
-- Admin: `/api/admin`
+**Stack:** Vite · React 18 · Redux Toolkit / RTK Query · React Router · Lucide icons · Inter and Plus Jakarta Sans
+(self-hosted via Fontsource) · hand-written CSS design system in `src/styles/global.css`.
