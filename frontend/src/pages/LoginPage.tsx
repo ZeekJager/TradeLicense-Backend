@@ -1,68 +1,92 @@
 import { FormEvent, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight, ClipboardCheck, ShieldCheck, Stamp, UserRound, type LucideIcon } from 'lucide-react';
 import { useAppSelector } from '../app/hooks';
 import { ROLE_HOME } from '../constants/workflow';
 import { useLoginMutation } from '../services/authApi';
-import { Card } from '../components/ui/Card';
+import { AuthLayout } from '../components/layout/AuthLayout';
 import { FormField } from '../components/ui/FormField';
 import { useToast } from '../components/ui/ToastProvider';
 
-const demoAccounts = [
-  'admin@tradelicense.test',
-  'customer@tradelicense.test',
-  'reviewer@tradelicense.test',
-  'approver@tradelicense.test'
+const DEMO_PASSWORD = 'password';
+
+const demoAccounts: { role: string; email: string; icon: LucideIcon }[] = [
+  { role: 'Customer', email: 'customer@tradelicense.test', icon: UserRound },
+  { role: 'Reviewer', email: 'reviewer@tradelicense.test', icon: ClipboardCheck },
+  { role: 'Approver', email: 'approver@tradelicense.test', icon: Stamp },
+  { role: 'Admin', email: 'admin@tradelicense.test', icon: ShieldCheck }
 ];
+
+type LocationState = { from?: Location; demo?: string } | null;
 
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const state = location.state as LocationState;
   const { notify } = useToast();
-  const { token, user } = useAppSelector((state) => state.auth);
+  const { token, user } = useAppSelector((s) => s.auth);
   const [login, { isLoading }] = useLoginMutation();
-  const [email, setEmail] = useState('customer@tradelicense.test');
-  const [password, setPassword] = useState('password');
+  const [email, setEmail] = useState(state?.demo ?? 'customer@tradelicense.test');
+  const [password, setPassword] = useState(DEMO_PASSWORD);
 
   if (token && user) {
     return <Navigate to={ROLE_HOME[user.role]} replace />;
   }
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
+  async function signIn(credentials: { email: string; password: string }) {
     try {
-      const response = await login({ email, password }).unwrap();
-      notify(`Signed in as ${response.user.role}`, 'success');
-      const redirectTo = (location.state as { from?: Location } | null)?.from?.pathname ?? ROLE_HOME[response.user.role];
+      const response = await login(credentials).unwrap();
+      notify(`Welcome back, ${response.user.fullName}`, 'success');
+      const redirectTo = state?.from?.pathname ?? ROLE_HOME[response.user.role];
       navigate(redirectTo, { replace: true });
     } catch {
-      notify('Invalid login credentials', 'error');
+      notify('Invalid email or password', 'error');
     }
   }
 
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    void signIn({ email, password });
+  }
+
   return (
-    <main className="login-page">
-      <Card title="Trade License Workflow">
-        <p className="muted">Sign in with one of the seeded accounts. Default password is <strong>password</strong>.</p>
-        <form className="form-grid" onSubmit={handleSubmit}>
-          <FormField label="Email" htmlFor="email">
-            <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
-          </FormField>
-          <FormField label="Password" htmlFor="password">
-            <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
-          </FormField>
-          <button className="button primary" type="submit" disabled={isLoading}>
-            {isLoading ? 'Signing in...' : 'Sign in'}
+    <AuthLayout title="Welcome back" subtitle="Sign in to your workspace, or jump straight in with a demo role.">
+      <div className="demo-grid" role="group" aria-label="Demo accounts">
+        {demoAccounts.map(({ role, email: demoEmail, icon: Icon }) => (
+          <button
+            key={demoEmail}
+            type="button"
+            className={`demo-card ${email === demoEmail ? 'selected' : ''}`}
+            disabled={isLoading}
+            onClick={() => {
+              setEmail(demoEmail);
+              setPassword(DEMO_PASSWORD);
+              void signIn({ email: demoEmail, password: DEMO_PASSWORD });
+            }}
+          >
+            <Icon size={18} aria-hidden />
+            <span>{role}</span>
           </button>
-          <Link className="inline-link" to="/register">Create a customer account</Link>
-        </form>
-        <div className="demo-accounts">
-          {demoAccounts.map((account) => (
-            <button className="chip" type="button" key={account} onClick={() => setEmail(account)}>
-              {account}
-            </button>
-          ))}
-        </div>
-      </Card>
-    </main>
+        ))}
+      </div>
+
+      <div className="divider"><span>or use your email</span></div>
+
+      <form className="form-grid" onSubmit={handleSubmit}>
+        <FormField label="Email" htmlFor="email">
+          <input id="email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} />
+        </FormField>
+        <FormField label="Password" htmlFor="password" hint="Demo accounts use the password “password”.">
+          <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
+        </FormField>
+        <button className="button primary lg block" type="submit" disabled={isLoading}>
+          {isLoading ? 'Signing in…' : <>Sign in <ArrowRight size={18} /></>}
+        </button>
+      </form>
+
+      <p className="auth-switch">
+        New here? <Link className="inline-link" to="/register">Create a customer account</Link>
+      </p>
+    </AuthLayout>
   );
 }

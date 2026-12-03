@@ -59,7 +59,6 @@ public class JpaTradeLicenseApplicationEntity {
     private PaymentStatus paymentStatus;
 
     private LocalDateTime paymentSettledAt;
-    @Column(unique = true)
     private UUID reviewerId;
 
     @Enumerated(EnumType.STRING)
@@ -67,7 +66,6 @@ public class JpaTradeLicenseApplicationEntity {
 
     private String reviewComment;
     private LocalDateTime reviewedAt;
-    @Column(unique = true)
     private UUID approverId;
 
     @Enumerated(EnumType.STRING)

@@ -16,6 +16,7 @@ import com.trade.tradelicense.application.common.TradeLicenseApplicationReposito
 import com.trade.tradelicense.application.queries.GetTradeLicenseApplicationByIdQuery;
 import com.trade.tradelicense.application.queries.handlers.GetTradeLicenseApplicationByIdHandler;
 import com.trade.tradelicense.domain.enums.ApplicationStatus;
+import com.trade.tradelicense.infrastructure.security.ApplicationAccessGuard;
 import com.trade.tradelicense.infrastructure.security.AuthenticatedUser;
 import com.trade.tradelicense.infrastructure.services.ApplicationAuditService;
 import org.springframework.http.ResponseEntity;
@@ -49,6 +50,7 @@ public class TradeLicenseApplicationController {
     private final GetTradeLicenseApplicationByIdHandler getByIdHandler;
     private final TradeLicenseApplicationRepositoryPort applicationRepository;
     private final ApplicationAuditService auditService;
+    private final ApplicationAccessGuard accessGuard;
 
     public TradeLicenseApplicationController(
             RequestNewTradeLicenseApplicationHandler requestHandler,
@@ -59,7 +61,8 @@ public class TradeLicenseApplicationController {
             CancelTradeLicenseApplicationHandler cancelHandler,
             GetTradeLicenseApplicationByIdHandler getByIdHandler,
             TradeLicenseApplicationRepositoryPort applicationRepository,
-            ApplicationAuditService auditService
+            ApplicationAuditService auditService,
+            ApplicationAccessGuard accessGuard
     ) {
         this.requestHandler = requestHandler;
         this.attachDocumentHandler = attachDocumentHandler;
@@ -70,14 +73,17 @@ public class TradeLicenseApplicationController {
         this.getByIdHandler = getByIdHandler;
         this.applicationRepository = applicationRepository;
         this.auditService = auditService;
+        this.accessGuard = accessGuard;
     }
 
     @GetMapping
     public ResponseEntity<List<TradeLicenseApplicationResponse>> listApplications(
-            @RequestParam(required = false) ApplicationStatus status
+            @RequestParam(required = false) ApplicationStatus status,
+            @AuthenticationPrincipal AuthenticatedUser user
     ) {
         var applications = status == null ? applicationRepository.findAll() : applicationRepository.findByStatus(status);
         return ResponseEntity.ok(applications.stream()
+                .filter(application -> accessGuard.canRead(application, user))
                 .map(TradeLicenseApplicationResponse::fromDomain)
                 .toList());
     }
@@ -174,13 +180,21 @@ public class TradeLicenseApplicationController {
     }
 
     @GetMapping("/{applicationId}")
-    public ResponseEntity<TradeLicenseApplicationResponse> getApplication(@PathVariable UUID applicationId) {
+    public ResponseEntity<TradeLicenseApplicationResponse> getApplication(
+            @PathVariable UUID applicationId,
+            @AuthenticationPrincipal AuthenticatedUser user
+    ) {
+        accessGuard.requireReadAccess(applicationId, user);
         var application = getByIdHandler.handle(new GetTradeLicenseApplicationByIdQuery(applicationId));
         return ResponseEntity.ok(TradeLicenseApplicationResponse.fromDomain(application));
     }
 
     @GetMapping("/{applicationId}/timeline")
-    public ResponseEntity<List<AuditEventResponse>> timeline(@PathVariable UUID applicationId) {
+    public ResponseEntity<List<AuditEventResponse>> timeline(
+            @PathVariable UUID applicationId,
+            @AuthenticationPrincipal AuthenticatedUser user
+    ) {
+        accessGuard.requireReadAccess(applicationId, user);
         return ResponseEntity.ok(auditService.timeline(applicationId).stream()
                 .map(AuditEventResponse::fromEntity)
                 .toList());

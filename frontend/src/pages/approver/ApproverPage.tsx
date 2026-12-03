@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAppSelector } from '../../app/hooks';
 import { UploadedFilesPanel } from '../../components/applications/UploadedFilesPanel';
 import { Card } from '../../components/ui/Card';
@@ -32,6 +32,17 @@ export function ApproverPage() {
     [pending, selectedId]
   );
   const { data: documents = [] } = useListDocumentsQuery(selected?.applicationId ?? '', { skip: !selected });
+  // Prefill issuance fields per application so each approval gets its own license number and TIN.
+  const selectedApplicationId = selected?.applicationId;
+  const selectedLicenseType = selected?.tradeLicenseType;
+  useEffect(() => {
+    if (!selectedApplicationId) return;
+    const suffix = selectedApplicationId.replace(/-/g, '').slice(0, 8).toUpperCase();
+    setLicenseNumber(`TL-${new Date().getFullYear()}-${suffix}`);
+    setTinNumber(`TIN-${suffix.slice(0, 6)}`);
+    if (selectedLicenseType) setLicenseTypeToIssue(selectedLicenseType);
+  }, [selectedApplicationId, selectedLicenseType]);
+
   const { data: paymentSlip } = usePaymentSlipQuery(selected?.applicationId ?? '', { skip: !selected });
   const { data: timeline = [] } = useTimelineQuery(selected?.applicationId ?? '', { skip: !selected });
 

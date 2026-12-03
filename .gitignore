@@ -1,6 +1,23 @@
+# Build output
 target/
-uploads/
 frontend/node_modules/
 frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Runtime data
+uploads/
+*.log
+
+# Local env
+.env
 frontend/.env.local
 frontend/.env.*.local
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

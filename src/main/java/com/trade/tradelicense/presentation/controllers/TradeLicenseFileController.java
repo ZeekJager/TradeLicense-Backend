@@ -18,6 +18,9 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.trade.tradelicense.infrastructure.security.ApplicationAccessGuard;
+import com.trade.tradelicense.infrastructure.security.AuthenticatedUser;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,19 +40,22 @@ public class TradeLicenseFileController {
     private final AttachTradeLicenseApplicationDocumentHandler attachDocumentHandler;
     private final SettleTradeLicenseApplicationPaymentHandler settlePaymentHandler;
     private final ApplicationAuditService auditService;
+    private final ApplicationAccessGuard accessGuard;
 
     public TradeLicenseFileController(
             FileStorageService fileStorageService,
             SpringDataStoredFileRepository storedFileRepository,
             AttachTradeLicenseApplicationDocumentHandler attachDocumentHandler,
             SettleTradeLicenseApplicationPaymentHandler settlePaymentHandler,
-            ApplicationAuditService auditService
+            ApplicationAuditService auditService,
+            ApplicationAccessGuard accessGuard
     ) {
         this.fileStorageService = fileStorageService;
         this.storedFileRepository = storedFileRepository;
         this.attachDocumentHandler = attachDocumentHandler;
         this.settlePaymentHandler = settlePaymentHandler;
         this.auditService = auditService;
+        this.accessGuard = accessGuard;
     }
 
     @PostMapping(path = "/documents/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -84,7 +90,8 @@ public class TradeLicenseFileController {
     }
 
     @GetMapping("/documents")
-    public ResponseEntity<List<FileMetadataResponse>> listDocuments(@PathVariable UUID applicationId) {
+    public ResponseEntity<List<FileMetadataResponse>> listDocuments(@PathVariable UUID applicationId, @AuthenticationPrincipal AuthenticatedUser user) {
+        accessGuard.requireReadAccess(applicationId, user);
         return ResponseEntity.ok(storedFileRepository
                 .findByApplicationIdAndKindOrderByUploadedAtDesc(applicationId, StoredFileKind.DOCUMENT)
                 .stream()
@@ -93,7 +100,8 @@ public class TradeLicenseFileController {
     }
 
     @GetMapping("/documents/{fileId}/download")
-    public ResponseEntity<Resource> downloadDocument(@PathVariable UUID applicationId, @PathVariable UUID fileId) {
+    public ResponseEntity<Resource> downloadDocument(@PathVariable UUID applicationId, @PathVariable UUID fileId, @AuthenticationPrincipal AuthenticatedUser user) {
+        accessGuard.requireReadAccess(applicationId, user);
         JpaStoredFileEntity file = storedFileRepository.findById(fileId)
                 .filter(entity -> entity.getApplicationId().equals(applicationId))
                 .filter(entity -> entity.getKind() == StoredFileKind.DOCUMENT)
@@ -125,7 +133,8 @@ public class TradeLicenseFileController {
     }
 
     @GetMapping("/payment/slip")
-    public ResponseEntity<FileMetadataResponse> getPaymentSlip(@PathVariable UUID applicationId) {
+    public ResponseEntity<FileMetadataResponse> getPaymentSlip(@PathVariable UUID applicationId, @AuthenticationPrincipal AuthenticatedUser user) {
+        accessGuard.requireReadAccess(applicationId, user);
         return storedFileRepository.findFirstByApplicationIdAndKindOrderByUploadedAtDesc(applicationId, StoredFileKind.PAYMENT_SLIP)
                 .map(FileMetadataResponse::fromEntity)
                 .map(ResponseEntity::ok)
@@ -133,7 +142,8 @@ public class TradeLicenseFileController {
     }
 
     @GetMapping("/payment/slip/download")
-    public ResponseEntity<Resource> downloadPaymentSlip(@PathVariable UUID applicationId) {
+    public ResponseEntity<Resource> downloadPaymentSlip(@PathVariable UUID applicationId, @AuthenticationPrincipal AuthenticatedUser user) {
+        accessGuard.requireReadAccess(applicationId, user);
         JpaStoredFileEntity file = storedFileRepository
                 .findFirstByApplicationIdAndKindOrderByUploadedAtDesc(applicationId, StoredFileKind.PAYMENT_SLIP)
                 .orElseThrow(() -> new IllegalArgumentException("Payment slip not found"));
