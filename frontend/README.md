@@ -13,5 +13,5 @@ npm run screenshots  # regenerate docs/screenshots (needs the API and dev server
 
 Set `VITE_API_PROXY` in `.env.local` when the API runs on a port other than 8080.
 
-**Stack:** Vite · React 18 · Redux Toolkit / RTK Query · React Router · Lucide icons · Inter and Plus Jakarta Sans
+**Stack:** Vite · React 18 · Redux Toolkit / RTK Query · React Router · Lucide icons · Source Sans 3
 (self-hosted via Fontsource) · hand-written CSS design system in `src/styles/global.css`.

@@ -20,11 +20,6 @@ export function AuthLayout({ title, subtitle, wide = false, children }: AuthLayo
   return (
     <div className="auth-shell">
       <aside className="auth-aside">
-        <div className="hero-bg" aria-hidden>
-          <span className="blob one" />
-          <span className="blob two" />
-          <span className="grid-lines" />
-        </div>
         <Link to="/" className="brand">
           <BrandMark />
           <strong>TradeLicense</strong>

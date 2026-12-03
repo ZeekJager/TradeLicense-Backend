@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { useAppSelector } from '../../app/hooks';
 import { UserRole } from '../../types/domain';
-import { BrandMark } from '../ui/BrandMark';
 
 type NavItem = { to: string; label: string; icon: LucideIcon; roles: UserRole[]; end?: boolean };
 
@@ -49,14 +48,6 @@ export function Sidebar() {
 
   return (
     <aside className="sidebar" aria-label="Main navigation">
-      <NavLink to="/" className="brand">
-        <BrandMark />
-        <div>
-          <strong>TradeLicense</strong>
-          <small>Workflow suite</small>
-        </div>
-      </NavLink>
-
       <nav className="nav-list">
         {navGroups.map((group) => {
           const items = group.items.filter((item) => user && item.roles.includes(user.role));

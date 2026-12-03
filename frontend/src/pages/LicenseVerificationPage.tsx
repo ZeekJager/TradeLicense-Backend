@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BadgeCheck, Search, ShieldAlert } from 'lucide-react';
 import { BrandMark } from '../components/ui/BrandMark';
+import { ServiceBar } from '../components/layout/ServiceBar';
 import { useLazyVerifyTradeLicenseQuery } from '../services/licensesApi';
 
 export function LicenseVerificationPage() {
@@ -24,18 +25,16 @@ export function LicenseVerificationPage() {
 
   return (
     <div className="verify-page">
-      <div className="hero-bg" aria-hidden>
-        <span className="blob one" />
-        <span className="blob two" />
-        <span className="grid-lines" />
-      </div>
 
-      <header className="landing-nav">
-        <Link to="/" className="brand">
-          <BrandMark />
-          <strong>TradeLicense</strong>
-        </Link>
-        <Link className="button ghost" to="/login">Sign in</Link>
+      <header className="site-header">
+        <ServiceBar />
+        <div className="landing-nav">
+          <Link to="/" className="brand">
+            <BrandMark />
+            <strong>TradeLicense</strong>
+          </Link>
+          <Link className="button ghost" to="/login">Sign in</Link>
+        </div>
       </header>
 
       <main className="verify-main">
