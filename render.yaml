@@ -1,0 +1,21 @@
+# Render blueprint for the hosted demo API (https://render.com/docs/blueprint-spec).
+# The web app runs on Vercel at https://tradelicense.zekarias.tech and forwards /api here.
+services:
+  - type: web
+    name: tradelicense-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    buildFilter:
+      ignoredPaths:
+        - frontend/**
+        - docs/**
+        - "**/*.md"
+    envVars:
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://tradelicense.zekarias.tech
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
