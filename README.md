@@ -15,7 +15,7 @@
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
 [![GitHub: ZeekJager](https://img.shields.io/badge/GitHub-ZeekJager-181717?logo=github&logoColor=white)](https://github.com/ZeekJager)
-[![Portfolio: zekarias.tech](https://img.shields.io/badge/Portfolio-zekarias.tech-0b2a4a?logo=googlechrome&logoColor=white)](https://zekarias.tech/projects/tradelicense)
+[![Portfolio: zekarias.tech](https://img.shields.io/badge/Portfolio-zekarias.tech-0b2a4a?logo=googlechrome&logoColor=white)](https://www.zekarias.tech/projects/tradelicense)
 
 </div>
 
@@ -212,4 +212,4 @@ cd frontend && npm run screenshots  # Playwright → docs/screenshots
 
 ## Author
 
-Built by **[ZeekJager](https://github.com/ZeekJager)**. See the [case study on my portfolio](https://zekarias.tech/projects/tradelicense) and my other projects on [zekarias.tech](https://zekarias.tech) and [GitHub](https://github.com/ZeekJager?tab=repositories).
+Built by **[ZeekJager](https://github.com/ZeekJager)**. See the [case study on my portfolio](https://www.zekarias.tech/projects/tradelicense) and my other projects on [zekarias.tech](https://www.zekarias.tech) and [GitHub](https://github.com/ZeekJager?tab=repositories).
