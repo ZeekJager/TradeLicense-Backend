@@ -6,6 +6,10 @@
 
 **A full-stack trade license workflow: apply, review, approve, issue and publicly verify business licenses.**
 
+### [▶ Live demo: tradelicense.zekarias.tech](https://tradelicense.zekarias.tech)
+
+<sub>Sign in with any one-click demo role. The API runs on a free tier that sleeps when idle, so the first request can take about a minute; demo data resets when it wakes.</sub>
+
 [![CI](https://github.com/ZeekJager/TradeLicense-Backend/actions/workflows/ci.yml/badge.svg)](https://github.com/ZeekJager/TradeLicense-Backend/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white)
@@ -208,7 +212,8 @@ cd frontend && npm run screenshots  # Playwright → docs/screenshots
 **Backend:** Java 17 · Spring Boot 4 (Web MVC, Data JPA, Security, Validation) · H2 · Lombok · JUnit 5 + Mockito  
 **Frontend:** React 18 · TypeScript · Vite · Redux Toolkit / RTK Query · React Router · Lucide icons · Vitest  
 **Design:** Nordic public-service theme (navy and white, flag-yellow accents, Source Sans 3, WCAG-minded focus states)  
-**Tooling:** Docker Compose · nginx · GitHub Actions · Playwright (screenshots)
+**Tooling:** Docker Compose · nginx · GitHub Actions · Playwright (screenshots)  
+**Hosting:** web app on Vercel (forwards `/api`), Spring Boot API on Render via Docker (`render.yaml`)
 
 ## Author
 
